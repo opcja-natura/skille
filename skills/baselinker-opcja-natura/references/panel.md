@@ -47,6 +47,7 @@ Jakościowe (wada kosmetyku): Agata. Logistyczne (uszkodzenie w transporcie, zgu
 ## Paragon i faktura
 
 - Paragon wystawia akcja automatyczna po pakowaniu (drukarka fiskalna); papierowy paragon idzie bezwzględnie do każdej paczki ze sklepu. `77056` „bez paragonu” = nie wystawiamy.
+- Sklep www nie ma w kasie pola na fakturę (zawsze wysyła `want_invoice` 0): dane do faktury klientka podaje poza kasą (komentarz albo mail na sklep@), a znaczek „klient chce fakturę” i dane w BL ustawia hub przed wysyłką.
 - Faktura: akcja automatyczna, gdy klient chce fakturę (znaczek przy danych do faktury; same dane nie wystarczą), przy wejściu w `9888` Wysłane albo `10475` Spakowano - odbiór osobisty. Przykładowa reguła B2B: typ `DIRECT_SALE`, w `extra_field_2` brak „bez fv / bez faktury / brak faktury”, wartość ≥ 0,01, `b2b_paymentDue` 30, PLN → seria „B2B SpZoo-30dni”, potem zdarzenie wysyłki maila z fakturą; błąd → zdarzenie „Błąd tworzenia faktury”.
 - **Faktura idzie od razu do KSeF: po wystawieniu nic się nie zmienia.** Dane do faktury muszą być poprawne przed tym statusem.
 - Seria numeracji trzyma ustawienia faktury (np. termin płatności).
