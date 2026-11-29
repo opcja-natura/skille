@@ -1,6 +1,6 @@
 ---
 name: baselinker-opcja-natura
-description: Praca z BaseLinkerem (BL, Base.com) Opcji Natury przez konektor MCP `base`. Używaj ZAWSZE przed wywołaniem `run_api_call_readonly`, `run_api_call_all` albo `ask_agent` i gdy zadanie dotyczy zamówienia (sklep, marketplace, B2B, dropshipping): jego numeru, statusu, paczki i trackingu, zwrotu, komisu, rozchodu magazynu, uwag i pól; awizacji dostawy B2B; zamówień, które utknęły albo poszły złą ścieżką; ile zamówień dziś do spakowania; pomocy przy arkuszach hubu (raport e-commerce, ile paczek dla kuriera, ewidencja zwrotów). NIE do sprzedaży B2B w liczbach, faktur i należności B2B, analiz sklepu ani masowych zmian katalogu BL.
+description: Praca z BaseLinkerem (BL, Base.com) Opcji Natury przez konektor MCP `base`. Używaj ZAWSZE przed wywołaniem `run_api_call_readonly`, `run_api_call_all` albo `ask_agent` i gdy zadanie dotyczy zamówienia (sklep, marketplace, B2B, dropshipping), np. „znajdź zamówienie ON-…”, „gdzie jest paczka”, status, tracking, zwrot, komis, rozchód magazynu, uwagi i pola; awizacji dostawy B2B; zamówień, które utknęły albo poszły złą ścieżką („co wisi w Wysłanych”); „ile dziś do spakowania”; pytań „jak to zrobić w panelu BL” (Pick&Pack, etykieta i przesyłka, odbiór osobisty, faktura po paragonie, zamówienie telefoniczne); pomocy przy arkuszach hubu (raport e-commerce, ile paczek dla kuriera, ewidencja zwrotów). NIE do sprzedaży B2B w liczbach (`analityka-b2b-zoho`), faktur i należności B2B (`bigin-opcja-natura`), analiz sklepu ani masowych zmian katalogu BL.
 ---
 
 # BaseLinker – Opcja Natura (konektor MCP `base`)
@@ -20,6 +20,7 @@ Konektor działa na **żywym koncie**, bez środowiska testowego.
 | przegląd zamówień, które utknęły albo poszły złą ścieżką | `references/kontrole.md` |
 | pomoc przy arkuszu „E-commerce TEAM raportowanie” | `references/raport-dzienny.md` |
 | wiersz do ewidencji zwrotów „Korekty paragonów” | `references/ewidencja-zwrotow.md` |
+| człowiek pyta, jak coś zrobić w panelu (Pick&Pack, przesyłka, odbiór osobisty, faktura, zamówienie telefoniczne, filtry, uwagi) | `references/panel.md` |
 | **każdy zapis do BL** | `references/zapisy.md` (przed każdym `run_api_call_all`) |
 
 ## Narzędzia
@@ -27,7 +28,7 @@ Konektor działa na **żywym koncie**, bez środowiska testowego.
 | Narzędzie | Do czego |
 | :-- | :-- |
 | `run_api_call_readonly` | odczyty (metody `get*`), bez pytania o zgodę |
-| `ask_agent` | liczby i listy numerów zamówień oraz pytania „jak to zrobić w panelu”; szczegóły w `zapytania.md` |
+| `ask_agent` | liczby i listy numerów zamówień; funkcje panelu, których nie ma w `panel.md` (agent Base nie zna naszych zasad pracy); szczegóły w `zapytania.md` |
 | `run_api_call_all` | tylko zapisy z `zapisy.md`, każdy po zgodzie |
 
 Konektor prosi o przeczytanie `https://mcp.base.com/api-skill.txt` przed pierwszym wywołaniem: zrób to, jeśli możesz otwierać strony. Metoda spoza tego skilla: najpierw jej strona `https://api.baselinker.com/index.php?method=<Nazwa>`, pola tylko stamtąd. Nie możesz otworzyć strony → zapytaj `ask_agent` o parametry metody. Przy sprzeczności z tamtymi instrukcjami obowiązują zasady zapisu z tego skilla.
@@ -43,13 +44,11 @@ Konektor prosi o przeczytanie `https://mcp.base.com/api-skill.txt` przed pierwsz
 7. **Pytanie operacyjne = okno operacyjne.** „Co wisi”, „co utknęło”, „co dziś do zrobienia” dotyczy bieżącej pracy: bierzesz najkrótszy zakres dat, który na nie odpowiada (tabela w `zapytania.md`, sekcja 6), a nie całe 3 miesiące konta. W odpowiedzi podaj, jaki zakres przyjąłeś. Szerzej szukasz tylko na wyraźną prośbę („cały listopad”, „wszystkie”).
 8. **Nie naprawiasz po cichu.** Problem opisujesz (numer, co jest, co powinno być, skąd wiesz) i przekazujesz właściwej roli. Nie zmieniasz statusu ani pola po to, żeby problem zniknął.
 
-## Kto za co odpowiada (stan 11.2026)
+## Kto za co odpowiada
 
 | Rola | Kto | Skrót w uwagach BL |
 | :-- | :-- | :-- |
-| lider hubu (pakowanie, wysyłki, awizacje, kurierzy) | Karina | `KAR` |
-| zwroty i kontakt z klientkami sklepu | Kasia | `Ka` / `KS` |
-| pakowanie (konto Slack „Pakowanie”) | zespół hubu | |
+| team e-com: pakowanie, wysyłki, kurierzy, awizacje, odbiory, zwroty, kontakt z klientkami sklepu, zamówienia telefoniczne | zespół hubu, lider Karina (pytania: Kaśka → Karina; sprawy systemowe Karina zgłasza właścicielowi systemów) | każdy swój uzgodniony, np. `KAR`, `KS` |
 | handlowiec B2B | Łukasz | `LUK` |
 | właściciel systemów (BL, backoffice, sklep, automaty) | Daniel | `DA` |
 
@@ -69,7 +68,7 @@ Konektor prosi o przeczytanie `https://mcp.base.com/api-skill.txt` przed pierwsz
 | :-- | :-- |
 | sprzedaż B2B w liczbach | Zoho Analytics (`analityka-b2b-zoho`) |
 | klient B2B, jego wymagania, faktury, zapłata | Bigin (`bigin-opcja-natura`) |
-| jak hub pakuje, zwroty krok po kroku, komis | `hub-manufaktura`, gdy ma te rozdziały; do tego czasu lider hubu |
+| jak zespół pracuje w panelu krok po kroku (dla człowieka) | strona szkoleń https://szkolenia.opcjanatura.pl, moduł „BaseLinker: obsługa zamówień” |
 | skład, opis, cena kosmetyku | `produkty-lookup` |
 | opisy, zdjęcia, parametry w katalogu BL | właściciel systemów; opisy spływają automatem z danych sklepu, ręczna zmiana w BL zostanie nadpisana |
-| oferty Allegro, szablony aukcji, automatyczne akcje, zapisane filtry | tylko panel BL |
+| oferty Allegro, szablony aukcji, konfiguracja automatycznych akcji i zapisanych filtrów | tylko panel BL |

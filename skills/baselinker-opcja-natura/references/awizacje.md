@@ -68,7 +68,7 @@ Zasady: bez myślników jako ozdobników zdań, bez marketingu, tylko fakty dost
 2. **Zanim napiszesz:** jeśli masz skrzynkę, sprawdź poprzednią korespondencję z tym adresem. Klient ma ustalony wzór → trzymaj się go.
 3. **Po wysłaniu (potwierdzenie od człowieka):**
    - odpowiedź w wątku wiadomości na `#baselinker-bot`: „Awizacja wysłana <dd.mm hh:mm> do <adres>: <kurier> <nr listu>, <n> paczek” i reakcja ✅, po zgodzie; bez narzędzia Slacka podaj tekst do wklejenia;
-   - dopisek do uwag zamówienia w BL przez `setOrderFields` wg `zapisy.md`: ` | <SKRÓT> <dd.mm>: awizacja wysłana` (skrót osoby, która wysłała).
+   - dopisek do uwag zamówienia w BL przez `setOrderFields` wg `zapisy.md`: ` | <SKRÓT>: awizacja wysłana` (skrót osoby, która wysłała).
 4. **Odpowiedź klienta** (przyjęta / odrzucona / zmiana terminu) dopisz w tym samym wątku. Odrzucenie albo zmiana terminu → lider hubu i handlowiec.
 
 ## Przegląd zaległych awizacji

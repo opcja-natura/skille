@@ -12,7 +12,7 @@ Arkusz: https://docs.google.com/spreadsheets/d/1TX0-OlKj0mDLJvcNWs1CRAru0JhOsXqe
 | F | inwentura: niezgodności | brak: inwentura w aplikacji magazynowej |
 | G, H, I | nr id dubel / paczka źle spakowana / niewysłane na czas | osoba podaje zamówienie (często z maila klientki: numer sklepu `ON-…`, e-mail, nazwisko); agent znajduje ID BL (`zapytania.md`, sekcje 1 i 3) i ewentualną dosyłkę |
 | J | wartość zam. netto | z pozycji zamówienia: suma `price_brutto × quantity / (1 + tax_rate/100)`, bez dostawy |
-| K | komentarz | szkic w formacie zespołu: `<co się stało>; <jak naprawiono> zam. <ID BL dosyłki> z <dd.mm>`, np. `brak 1 szt. Naturalnej Mega Piany; dosyłka zam. 354276251 z 28.10`. Bez danych klientki |
+| K | komentarz | szkic w formacie zespołu: `<co się stało>; <jak naprawiono> zam. <ID BL dosyłki> z <dd.mm>`, np. `brak 1 szt. Naturalnej Mega Piany; dosyłka zam. 359000002 z 28.10` (numer fikcyjny). Bez danych klientki |
 | M–N, wiersze od 34 | narastająco, sumy | formuły, nie ruszasz |
 
 Wpisy w arkuszu: tylko w puste komórki, tylko to, co osoba zatwierdziła, w konkretne komórki (bez dopisywania wierszy, bo arkusz ma formuły tablicowe). Zespół wpisuje jeden błąd na dzień; przy zajętym dniu bierze następny wolny i dopisuje w K `(wpis na dd.mm, bo dd.mm zajęty)`. Brak narzędzia z zapisem do Sheets → podaj wartości z adresami komórek do wklejenia.

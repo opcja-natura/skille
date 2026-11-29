@@ -45,7 +45,7 @@ Czas odpowiedzi zjadają dwie rzeczy: pytania do `ask_agent` (każde ok. 50 s, c
 | tracking wielu paczek | `getCourierPackagesStatusHistory` z listą `package_ids` w jednym wywołaniu (ID paczek z dziennika, `log_type` 9, albo z `getOrderPackages`) | `getOrderPackages` / historia paczka po paczce dla całego statusu |
 | od kiedy zamówienie w statusie | dziennik (`log_type` 18, ostatnie 3 dni); starsze: `date_in_status` z `getOrders` tylko dla kandydatów | `getOrders` wszystkich zamówień w statusie |
 | szczegóły jednego zamówienia (pozycje, uwagi, pola) | `getOrders` z `order_id` | |
-| jak coś zrobić w panelu | `ask_agent` | |
+| jak coś zrobić w panelu | `panel.md` (nasze zasady pracy); funkcja BL, której tam nie ma: `ask_agent` | |
 
 Zasady:
 - **Niezależne odczyty wysyłaj równolegle**, nie jeden po drugim. Limit 100 zapytań na minutę jest daleko; `ask_agent` najwyżej 2 naraz i 5 na minutę.
@@ -111,7 +111,7 @@ Kody nie są uporządkowane. „Kurier zabrał paczkę” = w historii jest jaki
 | `341571` | wysyłki marketingowe |
 | `9886` | B2B (wysyłka i odbiór) |
 
-Odpowiedź: liczba dla każdego statusu i suma, plus zakres („zamówienia potwierdzone od dd.mm”). Wynik od 90 w statusie (w praktyce sklep `10454` w szczycie) → zapytaj o ten status osobno dla każdego dnia okna, który może mieć zamówienia (zwykle wczoraj i dziś; starsze dni jednym pytaniem), i zsumuj. Pytaj o konkretne dni („potwierdzonych 26.11.2026, cały dzień”), nie „od … do teraz”: na takie agent Base potrafi odpowiedzieć „nie mogę ustalić”. Liczba w kolejce sklepu spada w trakcie dnia, bo hub pakuje: podaj godzinę stanu. Pozostałe kolejki (odbiór osobisty `9890`, Amazon, TEMU, TikTok, dropshipping) tylko na prośbę. To liczba zamówień, nie paczek (jedno zamówienie B2B bywa kilkoma kartonami albo paletą).
+Odpowiedź: liczba dla każdego statusu i suma, plus zakres („zamówienia potwierdzone od dd.mm”). Wynik od 90 w statusie (w praktyce sklep `10454` w szczycie) → zapytaj o ten status osobno dla każdego dnia okna, który może mieć zamówienia (zwykle wczoraj i dziś; starsze dni jednym pytaniem), i zsumuj. Pytaj o konkretne dni („potwierdzonych <dd.mm.rrrr>, cały dzień”), nie „od … do teraz”: na takie agent Base potrafi odpowiedzieć „nie mogę ustalić”. Liczba w kolejce sklepu spada w trakcie dnia, bo hub pakuje: podaj godzinę stanu. Pozostałe kolejki (odbiór osobisty `9890`, Amazon, TEMU, TikTok, dropshipping) tylko na prośbę. To liczba zamówień, nie paczek (jedno zamówienie B2B bywa kilkoma kartonami albo paletą).
 
 **Okno operacyjne.** Pytanie o bieżącą pracę ograniczasz do zakresu, w którym problem może się dziś pokazać. Zamówienie starsze niż okno albo już zostało obsłużone, albo jest sprawą zwrotów i reklamacji, a nie kolejki. Zakres podajesz w filtrze (`date_confirmed_from` w `getOrders`, data w pytaniu do `ask_agent`) i w odpowiedzi („sprawdziłam zamówienia z ostatnich 7 dni”).
 

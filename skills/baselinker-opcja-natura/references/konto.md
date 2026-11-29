@@ -101,7 +101,7 @@ Pola standardowe (zawsze w odpowiedzi `getOrders`):
 | :-- | :-- | :-- |
 | `extra_field_1` | Pole dodatkowe 1 | sklep: „Store, newsletter: true/false, orders: N”; B2B: typ transakcji po ludzku („Drogeria sprzedaż”, „Wysyłka w komis”, „Rozliczenie Komisu”) |
 | `extra_field_2` | Pole dodatkowe 2 | sklep: kod kuponu albo „Brak kuponow”; B2B: numer `ON-B2B__1234`, czasem z dopiskiem na fakturę; Amazon FBA: zawiera „AFN fulfillment” |
-| `admin_comments` | uwagi sprzedawcy | sklep: bony, pakowanie na prezent; B2B: uwagi handlowca (`LUK`, `KAR`); dalej dopiski zespołu ze skrótem i datą; **maks. 200 znaków** |
+| `admin_comments` | uwagi sprzedawcy | sklep: bony, pakowanie na prezent; B2B: uwagi handlowca (`LUK`, `KAR`); dalej dopiski zespołu ze skrótem, bez daty; **maks. 200 znaków** |
 | `user_comments` | uwagi kupującego | to, co napisała klientka |
 | `user_login` | Klient (login) | sklep: numer zamówienia `ON-123456` (`shop_order_id` jest zawsze 0); B2B: nazwa klienta; marketplace: login kupującego |
 

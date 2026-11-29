@@ -29,9 +29,9 @@ Automatyczne akcje BL ustawia się w panelu. API ich nie pokazuje, więc opis po
 | wejście | kolejka wejściowa | sklep, integracja, arkusz B2B | B2B: zamówienie w Biginie (etap „Przekazano do realizacji”); wiadomość „wymagane działanie” na `#baselinker-bot`; wiadomości o zamówieniach na kanałach powiadomień |
 | wstrzymanie | `313961` on hold | handlowiec albo hub | B2B: też zakłada zamówienie w Biginie |
 | pakowanie | `10476` / `10475` Spakowano | hub, przy pakowaniu ze skanowaniem | rozchód w magazynie firmy (sekcja 3) |
-| etykieta | `10455` Wydrukowano etykietę | hub, moduł kuriera w zamówieniu | paczka z `tracking_status` 1; Bigin: „Spakowano” |
+| etykieta | `10455` Wydrukowano etykietę | sklep: BL sam po spakowaniu (przesyłka + wydruk); B2B: operator ręcznie tworzy przesyłkę | paczka z `tracking_status` 1; Bigin: „Spakowano” |
 | wysyłka | `9888` Wysłane; komis `294156` | automat BL po zeskanowaniu paczki przez kuriera | wiadomość do klientki; Bigin: „Wysłane” |
-| koniec | `17910` Dostarczone, `10468` Odebrane/dostarczone | automat na podstawie informacji o doręczeniu z API przewoźnika | sklep (m.in. potwierdzenie zapisu do programu lojalnościowego); Bigin zakłada zamówienie na nowo z kwotą faktury i datą doręczenia |
+| koniec | `17910` Dostarczone, `10468` Odebrane/dostarczone | automat na podstawie informacji o doręczeniu z API przewoźnika; odbiór osobisty zamyka hub ręcznie zdarzeniem „Odebrano/dostarczono” (`panel.md`) | sklep (m.in. potwierdzenie zapisu do programu lojalnościowego); Bigin zakłada zamówienie na nowo z kwotą faktury i datą doręczenia |
 | rozliczenie komisu | `294244` | handlowiec | faktura ręczna; „Ściągnij z magazynu” zdejmuje towar z magazynu komisanta |
 | nieodebrana | `9888` dłużej niż 2 pełne dni robocze | nikt (to nie zdarzenie) | automat zwrotów zakłada sprawę „Nie doręczone” dla osoby od zwrotów |
 | zwrot w drodze | `284070` | automat z trackingu | alarm po 7 dniach bez ruchu |
@@ -63,7 +63,7 @@ Magazyn firmy prowadzi backoffice, połączony z BL webhookami. Stan magazynu w 
 - **Rozchód:** przy pakowaniu automat BL „Ściągnij z magazynu” wywołuje webhook magazynu firmy. Sprzedaż (także B2B `DIRECT_SALE`) schodzi z Central. Komis (`SHIPMENT`) przesuwa towar z Central na magazyn komisanta. Amazon FBA jest pomijany.
 - **Udany webhook:** automat BL zaznacza `77969` „zrealizowano magazyn spZoo” = TAK. W historii widać to jako `log_type` 16 kilka sekund po zmianie na Spakowano.
 - **Nieudany webhook:** `77969` puste, brak `log_type` 16 po zmianie statusu, produkty zostają w magazynie BL jako zarezerwowane (klepsydra w panelu), w historii automatycznych akcji wykrzyknik przy „Ściągnij z magazynu”, alert „błąd wywołania URL magazynu” na `#baselinker-bot`. Rezerwację per zamówienie widać tylko w panelu; API pokazuje ją zbiorczo na produkcie (`getInventoryProductsStock`, `reservations`).
-- **Zwrot stanów:** „Przywróć stany produktów” wywołuje webhook zwrotu i przywraca **całą** zawartość na Central; po sukcesie automat zaznacza `77970` = TAK. Przy częściowym zwrocie ta akcja jest błędem.
+- **Zwrot stanów:** „Przywróć stany produktów” wywołuje webhook zwrotu i przywraca **całą** zawartość na Central; po sukcesie automat zaznacza `77970` = TAK. Przy częściowym zwrocie albo uszkodzonym towarze też przywracasz całość, a potem korygujesz w aplikacji magazynowej: sztuki, które zostały u klientki, zdejmujesz ze stanu, uszkodzone przesuwasz do kasacji albo outletu.
 
 ## 4. Trzy osobne potwierdzenia
 
@@ -75,6 +75,7 @@ Magazyn (`77969`), przekazanie kurierowi (kod w historii paczki inny niż 0, 1, 
 | :-- | :-- | :-- |
 | paczka wróciła, stany nieprzywrócone, klientka dopłaca | to samo zamówienie wraca do `10454` i dostaje nowy list | paragon tylko na dopłatę |
 | paczka jeszcze wraca, zamówienie opłacone, wysyłamy nową | **nowe** zamówienie: produkty 0 zł, `77056` „nie wystawiaj paragonu”, `77977` powód | stara paczka po powrocie: tylko magazyn, bez wpisu do ewidencji zwrotów |
+| paczka jeszcze wraca, zamówienie za pobraniem | **bez ponownej wysyłki**, dopóki pierwsza paczka fizycznie nie wróci | |
 | stany już przywrócone, klientka chce towar | **nowe** zamówienie z nowym rozchodem | najpierw sprawdź, co już zwrócono klientce |
 
-Szczegóły procedury: `hub-manufaktura`, gdy ma rozdział o zwrotach; do tego czasu osoba od zwrotów albo lider hubu.
+Po nieodebraniu klientka zawsze dopłaca za ponowną wysyłkę, niezależnie od wartości zamówienia. Procedura krok po kroku dla ludzi: strona szkoleń https://szkolenia.opcjanatura.pl, lekcja „Zwroty i nieodebrane paczki”.

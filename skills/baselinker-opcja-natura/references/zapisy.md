@@ -15,7 +15,7 @@ Wolno wykonać **tylko trzy rodzaje zapisu** poniżej. Każdy dotyczy jednego za
 `admin_comments` nadpisuje się w całości i mieści **200 znaków**.
 
 1. Weź obecne `admin_comments`.
-2. Dopisz na końcu ` | <SKRÓT> <dd.mm>: <treść>`. Skrót = osoba, która prosi (tabela ról w `SKILL.md`).
+2. Dopisz na końcu ` | <SKRÓT>: <treść>` (bez daty i godziny; BL zapisuje czas zmiany w historii). Skrót = osoba, która prosi (tabela ról w `SKILL.md`).
 3. Policz znaki całości. Ponad 200 → nie skracaj cudzych uwag; zaproponuj krótszą treść albo wpis w panelu.
 
 ```json
