@@ -42,7 +42,7 @@ Czas odpowiedzi zjadają dwie rzeczy: pytania do `ask_agent` (każde ok. 50 s, c
 | co się działo dziś / wczoraj: ile weszło w status, ile spakowano, które paczki utworzono | `getJournalList` (sekcja 7): jedno wywołanie oddaje do 1000 lekkich zdarzeń (ok. doby w szczycie), z `order_id`, typem i datą, bez danych osobowych; filtruj `logs_types` | `ask_agent` dzień po dniu, `getOrders` całych statusów |
 | ile teraz w kolejce / statusie | `ask_agent`, wszystkie statusy w **jednym** pytaniu (liczba osobno dla każdego); wynik od 90 w statusie → po dniach (sekcja 6) | osobne pytanie na każdy status |
 | lista `order_id` w statusie | `ask_agent` z prośbą o same `order_id` | `getOrders` tylko po to, żeby zebrać numery |
-| tracking wielu paczek | `getCourierPackagesStatusHistory` z listą `package_ids` w jednym wywołaniu (ID paczek z dziennika, `log_type` 9, albo z `getOrderPackages`) | `getOrderPackages` / historia paczka po paczce dla całego statusu |
+| tracking wielu paczek | `getCourierPackagesStatusHistory` z listą `package_ids` (maks. 100) w jednym wywołaniu (ID paczek z dziennika, `log_type` 9, albo z `getOrderPackages`) | `getOrderPackages` / historia paczka po paczce dla całego statusu |
 | od kiedy zamówienie w statusie | dziennik (`log_type` 18, ostatnie 3 dni); starsze: `date_in_status` z `getOrders` tylko dla kandydatów | `getOrders` wszystkich zamówień w statusie |
 | szczegóły jednego zamówienia (pozycje, uwagi, pola) | `getOrders` z `order_id` | |
 | jak coś zrobić w panelu | `panel.md` (nasze zasady pracy); funkcja BL, której tam nie ma: `ask_agent` | |
@@ -120,7 +120,8 @@ Odpowiedź: liczba dla każdego statusu i suma, plus zakres („zamówienia potw
 | co wisi w `9888` Wysłane | 7 dni | ponad 2 pełne dni robocze w statusie |
 | etykieta bez odbioru (`10455`) | 3 dni | od poprzedniego dnia roboczego |
 | co czeka w kolejkach wejściowych, spóźnione wysyłki | 7 dni | sklep: złożone do 12:00 i niespakowane tego dnia; paleta: 3 dni robocze |
-| rozchód magazynu, rozjazd z Biginem | 3 dni (tyle sięga historia zdarzeń) | |
+| rozchód magazynu | 14 dni z konektorem analityk, 3 dni bez niego (tyle sięga historia zdarzeń) | |
+| rozjazd z Biginem | 3 dni | |
 | `313961` on hold, zwroty w toku | 30 dni | on hold: 5 dni roboczych; zwrot w drodze: 7 dni bez ruchu |
 | awizacje do wysłania | 14 dni | |
 
@@ -135,7 +136,7 @@ Samodzielnie: `getOrders` z `status_id` i `date_confirmed_from` (początek okna)
 
 ## 7. Historia zamówienia
 
-`{"method": "getJournalList", "parameters": {"order_id": 359000001, "last_log_id": 1}}`: tylko ostatnie 3 dni. Bez `order_id`, z `logs_types` (lista), zwraca zdarzenia całego konta od `last_log_id`; stronicuj od ostatniego `log_id` + 1.
+`{"method": "getJournalList", "parameters": {"order_id": 359000001, "last_log_id": 1}}`: tylko ostatnie 3 dni. Bez `order_id`, z `logs_types` (lista), zwraca zdarzenia całego konta od `last_log_id` włącznie, od najstarszych, do 1000 na stronę (ok. doby przy [18, 9]); stronicuj od ostatniego `log_id` + 1.
 
 | `log_type` | Zdarzenie | `object_id` |
 | :-- | :-- | :-- |

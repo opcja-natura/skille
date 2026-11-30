@@ -1,6 +1,6 @@
 ---
 name: baselinker-opcja-natura
-description: Praca z BaseLinkerem (BL, Base.com) Opcji Natury przez konektor MCP `base`. Używaj ZAWSZE przed wywołaniem `run_api_call_readonly`, `run_api_call_all` albo `ask_agent` i gdy zadanie dotyczy zamówienia (sklep, marketplace, B2B, dropshipping), np. „znajdź zamówienie ON-…”, „gdzie jest paczka”, status, tracking, zwrot, komis, rozchód magazynu, uwagi i pola; awizacji dostawy B2B; zamówień, które utknęły albo poszły złą ścieżką („co wisi w Wysłanych”); „ile dziś do spakowania”; pytań „jak to zrobić w panelu BL” (Pick&Pack, etykieta i przesyłka, odbiór osobisty, faktura po paragonie, zamówienie telefoniczne); pomocy przy arkuszach hubu (raport e-commerce, ile paczek dla kuriera, ewidencja zwrotów). NIE do sprzedaży B2B w liczbach (`analityka-b2b-zoho`), faktur i należności B2B (`bigin-opcja-natura`), analiz sklepu ani masowych zmian katalogu BL.
+description: Praca z BaseLinkerem (BL, Base.com) Opcji Natury przez konektor MCP `base`. Używaj ZAWSZE przed wywołaniem `run_api_call_readonly`, `run_api_call_all` albo `ask_agent` i gdy zadanie dotyczy zamówienia (sklep, marketplace, B2B, dropshipping), np. „znajdź zamówienie ON-…”, „gdzie jest paczka”, status, tracking, zwrot, komis, rozchód magazynu, uwagi i pola; awizacji dostawy B2B; zamówień, które utknęły albo poszły złą ścieżką („co wisi w Wysłanych”), codziennej kontroli zamówień z harmonogramu; „ile dziś do spakowania”; pytań „jak to zrobić w panelu BL” (Pick&Pack, etykieta i przesyłka, odbiór osobisty, faktura po paragonie, zamówienie telefoniczne); pomocy przy arkuszach hubu (raport e-commerce, ile paczek dla kuriera, ewidencja zwrotów). NIE do sprzedaży B2B w liczbach (`analityka-b2b-zoho`), faktur i należności B2B (`bigin-opcja-natura`), analiz sklepu ani masowych zmian katalogu BL.
 ---
 
 # BaseLinker – Opcja Natura (konektor MCP `base`)
@@ -17,7 +17,7 @@ Konektor działa na **żywym koncie**, bez środowiska testowego.
 | skąd zamówienie przyszło, kto ustawia który status, co się wtedy dzieje, rozchód, ponowna wysyłka | `references/przeplywy.md` |
 | ID statusów, źródeł, pól własnych, kurierów | `references/konto.md` |
 | awizacja dostawy B2B | `references/awizacje.md` |
-| przegląd zamówień, które utknęły albo poszły złą ścieżką | `references/kontrole.md` |
+| przegląd zamówień, które utknęły albo poszły złą ścieżką; kontrola codzienna z harmonogramu (sekcja F) | `references/kontrole.md` |
 | pomoc przy arkuszu „E-commerce TEAM raportowanie” | `references/raport-dzienny.md` |
 | wiersz do ewidencji zwrotów „Korekty paragonów” | `references/ewidencja-zwrotow.md` |
 | człowiek pyta, jak coś zrobić w panelu (Pick&Pack, przesyłka, odbiór osobisty, faktura, zamówienie telefoniczne, filtry, uwagi) | `references/panel.md` |
@@ -40,7 +40,7 @@ Konektor prosi o przeczytanie `https://mcp.base.com/api-skill.txt` przed pierwsz
 3. **ID ze słownika, nie z pamięci** (`konto.md`). Coś się nie zgadza → pobierz słownik na nowo (`getOrderStatusList`, `getOrderSources`, `getOrderExtraFields`).
 4. **Daty** są w Unix timestamp (sekundy). Podawaj je w czasie polskim.
 5. **HTTP 200 nie znaczy sukcesu.** Sprawdzaj `status` (`SUCCESS` albo `ERROR` z `error_message`). Po błędzie popraw parametry; po dwóch nieudanych próbach przerwij i zgłoś.
-6. **Szybko i oszczędnie.** Każde pytanie do `ask_agent` to ok. 50 s, a `getOrders` to ciężkie dane z adresem: zanim zaczniesz, wybierz najlżejsze źródło (`zapytania.md`, sekcja 2), niezależne odczyty wysyłaj równolegle. Limit API: 100 zapytań na minutę, wspólny z automatami firmy. Zawsze filtruj `getOrders`. Zadanie na ponad 20 wywołań: najpierw powiedz, ile ich będzie.
+6. **Szybko i oszczędnie.** Każde pytanie do `ask_agent` to ok. 50 s, a `getOrders` to ciężkie dane z adresem: zanim zaczniesz, wybierz najlżejsze źródło (`zapytania.md`, sekcja 2), niezależne odczyty wysyłaj równolegle. Limit API: 100 zapytań na minutę, wspólny z automatami firmy. Zawsze filtruj `getOrders`. Zadanie na ponad 20 wywołań: najpierw powiedz, ile ich będzie (nie dotyczy kontroli codziennej z harmonogramu, `kontrole.md`, sekcja F).
 7. **Pytanie operacyjne = okno operacyjne.** „Co wisi”, „co utknęło”, „co dziś do zrobienia” dotyczy bieżącej pracy: bierzesz najkrótszy zakres dat, który na nie odpowiada (tabela w `zapytania.md`, sekcja 6), a nie całe 3 miesiące konta. W odpowiedzi podaj, jaki zakres przyjąłeś. Szerzej szukasz tylko na wyraźną prośbę („cały listopad”, „wszystkie”).
 8. **Nie naprawiasz po cichu.** Problem opisujesz (numer, co jest, co powinno być, skąd wiesz) i przekazujesz właściwej roli. Nie zmieniasz statusu ani pola po to, żeby problem zniknął.
 
@@ -59,7 +59,7 @@ Konektor prosi o przeczytanie `https://mcp.base.com/api-skill.txt` przed pierwsz
 - Zamówienia z API sięgają 3 miesiące wstecz (wg dokumentacji Base), historia zdarzeń (`getJournalList`) 3 dni. Brak wyniku nie dowodzi, że zamówienia nie było.
 - `getOrders` pokazuje stan bieżący, nie wczorajszy.
 - Status to sygnał, nie dowód: etykieta nie znaczy odbioru przez kuriera, „Wysłane” nie znaczy doręczenia. Położenie paczki sprawdzaj w `getOrderPackages`.
-- Rozchód to udany webhook do magazynu firmy, a nie zmiana stanu w BL (`przeplywy.md`, sekcja 3).
+- Rozchód to udany webhook do magazynu firmy, a nie zmiana stanu w BL (`przeplywy.md`, sekcja 3). Jeśli masz konektor „analityk”, rozchód zamówień sprawdzisz w nim na żywo po ID BL (`analityk_rozchod_zamowien`), a stan firmy przez `analityk_produkt`. Szczegóły: `kontrole.md`, A1 i A6.
 - Pola własne przychodzą tylko z `include_custom_extra_fields: true`.
 
 ## Granice

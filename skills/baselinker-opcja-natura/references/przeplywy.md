@@ -67,7 +67,7 @@ Magazyn firmy prowadzi backoffice, połączony z BL webhookami. Stan magazynu w 
 
 ## 4. Trzy osobne potwierdzenia
 
-Magazyn (`77969`), przekazanie kurierowi (kod w historii paczki inny niż 0, 1, 10) i doręczenie (kod 5 i status `17910` / `10468`) sprawdzasz osobno: każde może zawieść niezależnie.
+Magazyn (`77969` w BL; dowód w magazynie firmy: konektor analityk, `kontrole.md`, A1), przekazanie kurierowi (kod w historii paczki inny niż 0, 1, 10) i doręczenie (kod 5 i status `17910` / `10468`) sprawdzasz osobno: każde może zawieść niezależnie.
 
 ## 5. Ponowna wysyłka i nowe zamówienie
 
