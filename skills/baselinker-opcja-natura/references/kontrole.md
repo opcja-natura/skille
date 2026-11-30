@@ -48,6 +48,7 @@ Wynik: tabela `order_id | numer (ON-… / ON-B2B__…) | kanał | status od kied
 | D6 | `313961` on hold nie wisi bez powodu | order_id w `313961` starsze niż 5 dni roboczych; powód w uwagach | handlowiec |
 | D7 | Klient wymagający XML faktury ma fakturę | wymóg z Bigina / wiadomości na kanale + `getInvoices` po `order_id` | lider hubu |
 | D8 | Etap w Biginie zgodny ze statusem BL | dla zamówień B2B z ostatnich dni: status BL vs `Stage` rekordu w Biginie po `baselinkerOrderId` (mapowanie: `przeplywy.md`, sekcja 2a). Typowy rozjazd: BL `313961` on hold, Bigin „Spakowano” albo „Przekazano do realizacji” | właściciel systemów (rekord trzeba poprawić w Biginie albo ponowić webhook) |
+| D9 | Zamówienie B2B po odbiorze przez kuriera ma fakturę (wystawia ją akcja automatyczna przy wejściu w `9888`, przy odbiorze osobistym `10475`; `panel.md`, „Paragon i faktura”) | źródło `39943` w `9888`, `17910`, `10468`, `10475` z ostatnich 3 dni roboczych → `getInvoices` po `order_id`; brak faktury albo w historii zdarzenie „Błąd tworzenia faktury” | komis `294156`; „bez fv / bez faktury / brak faktury” w `extra_field_2`; wartość 0 zł | handlowiec (faktura trafia od razu do KSeF: nowej nie wystawia się bez sprawdzenia danych) |
 
 ## E. Sklep
 
