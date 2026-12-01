@@ -19,6 +19,7 @@ Konektor działa na **żywym koncie**, bez środowiska testowego.
 | co uruchamia status albo zdarzenie własne (mapa automatycznych akcji z panelu, ID zdarzeń) | `references/automaty.md` |
 | awizacja dostawy B2B | `references/awizacje.md` |
 | przegląd zamówień, które utknęły albo poszły złą ścieżką; kontrola codzienna z harmonogramu (sekcja F) | `references/kontrole.md` |
+| wiele zamówień naraz bez rozchodu, Bigin nie nadąża, seria alertów o punktach na `#baselinker-bot` (awaria webhooków BL → backoffice), gwiazdka 5 i uwaga „magazyn poprawiony przez API” | `references/awaria-webhookow.md` |
 | pomoc przy arkuszu „E-commerce TEAM raportowanie” | `references/raport-dzienny.md` |
 | wiersz do ewidencji zwrotów „Korekty paragonów” | `references/ewidencja-zwrotow.md` |
 | człowiek pyta, jak coś zrobić w panelu (Pick&Pack, przesyłka, odbiór osobisty, faktura, zamówienie telefoniczne, filtry, uwagi) | `references/panel.md` |
