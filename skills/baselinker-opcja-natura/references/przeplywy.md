@@ -22,7 +22,7 @@ ID statusów i źródeł: `konto.md`.
 
 ## 2. Statusy: kto ustawia i co uruchamiają
 
-Automatyczne akcje BL ustawia się w panelu. API ich nie pokazuje, więc opis poniżej wynika z tego, jak działają odbiorcy (backoffice, Bigin, Slack) i z procedur hubu.
+Automatyczne akcje BL ustawia się w panelu; API ich nie pokazuje. Pełna mapa akcji i zdarzeń własnych z panelu: `automaty.md`.
 
 | Etap | Status | Kto ustawia | Co uruchamia |
 | :-- | :-- | :-- | :-- |

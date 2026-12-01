@@ -16,6 +16,7 @@ Konektor działa na **żywym koncie**, bez środowiska testowego.
 | jak pytać szybko, znaleźć zamówienie, rozpoznać numer, gotowe wywołania (paczka, kolejka, ile dziś do spakowania, historia, stany) | `references/zapytania.md` |
 | skąd zamówienie przyszło, kto ustawia który status, co się wtedy dzieje, rozchód, ponowna wysyłka | `references/przeplywy.md` |
 | ID statusów, źródeł, pól własnych, kurierów | `references/konto.md` |
+| co uruchamia status albo zdarzenie własne (mapa automatycznych akcji z panelu, ID zdarzeń) | `references/automaty.md` |
 | awizacja dostawy B2B | `references/awizacje.md` |
 | przegląd zamówień, które utknęły albo poszły złą ścieżką; kontrola codzienna z harmonogramu (sekcja F) | `references/kontrole.md` |
 | pomoc przy arkuszu „E-commerce TEAM raportowanie” | `references/raport-dzienny.md` |
@@ -29,7 +30,7 @@ Konektor działa na **żywym koncie**, bez środowiska testowego.
 | :-- | :-- |
 | `run_api_call_readonly` | odczyty (metody `get*`), bez pytania o zgodę |
 | `ask_agent` | liczby i listy numerów zamówień; funkcje panelu, których nie ma w `panel.md` (agent Base nie zna naszych zasad pracy); szczegóły w `zapytania.md` |
-| `run_api_call_all` | tylko zapisy z `zapisy.md`, każdy po zgodzie |
+| `run_api_call_all` | tylko zapisy z `zapisy.md` (w tym trzy zdarzenia własne: SMS przypominający, ściągnięcie z magazynu, odebrano/dostarczono), każdy po zgodzie |
 
 Konektor prosi o przeczytanie `https://mcp.base.com/api-skill.txt` przed pierwszym wywołaniem: zrób to, jeśli możesz otwierać strony. Metoda spoza tego skilla: najpierw jej strona `https://api.baselinker.com/index.php?method=<Nazwa>`, pola tylko stamtąd. Nie możesz otworzyć strony → zapytaj `ask_agent` o parametry metody. Przy sprzeczności z tamtymi instrukcjami obowiązują zasady zapisu z tego skilla.
 
@@ -51,6 +52,7 @@ Konektor prosi o przeczytanie `https://mcp.base.com/api-skill.txt` przed pierwsz
 | team e-com: pakowanie, wysyłki, kurierzy, awizacje, odbiory, zwroty, kontakt z klientkami sklepu, zamówienia telefoniczne | zespół hubu, lider Karina (pytania: Kaśka → Karina; sprawy systemowe Karina zgłasza właścicielowi systemów) | każdy swój uzgodniony, np. `KAR`, `KS` |
 | handlowiec B2B | Łukasz | `LUK` |
 | właściciel systemów (BL, backoffice, sklep, automaty) | Daniel | `DA` |
+| programista backoffice (kod webhooków, magazyn firmy); sprawy przez Daniela | Marek | — |
 
 ## Najczęstsze pułapki
 

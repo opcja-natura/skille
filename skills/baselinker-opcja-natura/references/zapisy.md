@@ -1,6 +1,6 @@
 # Zapisy przez `run_api_call_all`
 
-Wolno wykonać **tylko trzy rodzaje zapisu** poniżej. Każdy dotyczy jednego zamówienia i wymaga zgody osoby, która o niego prosi. Wszystko inne robi człowiek w panelu BL albo właściciel systemów.
+Wolno wykonać **tylko cztery rodzaje zapisu** poniżej. Każdy dotyczy jednego zamówienia i wymaga zgody osoby, która o niego prosi. Wszystko inne robi człowiek w panelu BL albo właściciel systemów.
 
 ## Procedura każdego zapisu
 
@@ -60,8 +60,24 @@ Przed zapisem powiedz: „Zmiana na <status> może uruchomić automat BL. Czy na
 {"method": "setOrderStatus", "parameters": {"order_id": 359000001, "status_id": 313961}}
 ```
 
+## 4. Zdarzenie własne na jednym zamówieniu
+
+Wolno uruchomić **tylko trzy** zdarzenia własne przez `runOrderMacroTrigger`. Każde odpala cały łańcuch akcji BL (`automaty.md`, sekcja 2) i żadnego nie da się cofnąć. Najpierw sprawdzasz warunek, potem pokazujesz osobie zamówienie, zdarzenie i jego skutki, a uruchamiasz dopiero po „tak”.
+
+| `trigger_id` | Zdarzenie | Warunek (wszystkie muszą być spełnione) | Skutek, który mówisz przed zgodą | Sprawdzenie po wywołaniu |
+| :-- | :-- | :-- | :-- | :-- |
+| `51019` | wyślij sms przypominający 1 | status `9888` Wysłane; jest numer telefonu; osoba potwierdza, że przypomnienie jeszcze nie szło. Najlepiej działa przy paczce, która czeka w punkcie (paczkomat, Orlen, punkt odbioru; `getOrderPackages`, historia kuriera). Przy kurierze też można, ale tam lepiej zadzwonić: powiedz to osobie, zanim wyśle. BL nie ma tu żadnego warunku: wyśle SMS na każdym zamówieniu | płatny SMS do klientki „paczka czeka, przypomnienie” | odpowiedź `SUCCESS`; nic więcej API nie pokaże |
+| `21866` | Ściągnij z magazynu | status po spakowaniu (`10476`, `10475` i dalej); `77969` puste; brak rozchodu w magazynie firmy (`analityk_rozchod_zamowien` = false, `kontrole.md` A1); nie Amazon FBA, nie komis `294244` | rozchód w magazynie firmy, `77969` = TAK, realizacja zamówienia w BL | `77969` = TAK w `getOrders`; rozchód widoczny w konektorze analityk. Brak → nie ponawiasz, zgłaszasz właścicielowi systemów |
+| `332` | Odebrano/dostarczono | status `10475` Spakowano - odbiór osobisty; osoba potwierdza, że paczka została wydana; sposób płatności niepusty (inaczej BL tylko wyświetli komunikat) | status `10468`; punkty lojalnościowe (jeśli `loyaltyMember` = TAK); B2B: Bigin „dostarczone” i mail z fakturą do klienta | status `10468` w `getOrders` |
+
+```json
+{"method": "runOrderMacroTrigger", "parameters": {"order_id": 359000001, "trigger_id": 21866}}
+```
+
+Przy `21866` jedyną blokadą przed podwójnym rozchodem jest pole `77969`, bo backoffice nie sprawdza duplikatów. Dlatego nigdy nie wywołujesz webhooka magazynu z pominięciem BL i nie ponawiasz `21866` po błędzie.
+
 ## Czego nie robisz nigdy (także na prośbę)
 
-Faktury, paragony, korekty; paczki i odbiory kurierskie (realne zlecenie i koszt); płatności i oznaczanie zwrotu pieniędzy; nowe zamówienia, kopie, łączenie, dzielenie; pozycje zamówienia; usuwanie czegokolwiek; uruchamianie automatycznych akcji (`run*MacroTrigger`); katalog produktów, stany i ceny; dokumenty magazynowe i inwentaryzacje; ustawienia konta.
+Faktury, paragony, korekty; paczki i odbiory kurierskie (realne zlecenie i koszt); płatności i oznaczanie zwrotu pieniędzy; nowe zamówienia, kopie, łączenie, dzielenie; pozycje zamówienia; usuwanie czegokolwiek; uruchamianie automatycznych akcji (`run*MacroTrigger`) innych niż trzy z sekcji 4; bezpośrednie wywołania webhooka backoffice; katalog produktów, stany i ceny; dokumenty magazynowe i inwentaryzacje; ustawienia konta.
 
 Poproś wtedy o zrobienie tego w panelu albo przekaż sprawę właścicielowi systemów.
