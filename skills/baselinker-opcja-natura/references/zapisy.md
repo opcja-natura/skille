@@ -1,6 +1,6 @@
 # Zapisy przez `run_api_call_all`
 
-Wolno wykonać **tylko cztery rodzaje zapisu** poniżej. Każdy dotyczy jednego zamówienia i wymaga zgody osoby, która o niego prosi. Wszystko inne robi człowiek w panelu BL albo właściciel systemów.
+Wolno wykonać **tylko pięć rodzajów zapisu** poniżej. Każdy dotyczy jednego zamówienia i wymaga zgody osoby, która o niego prosi. Wszystko inne robi człowiek w panelu BL albo właściciel systemów.
 
 ## Procedura każdego zapisu
 
@@ -76,8 +76,12 @@ Wolno uruchomić **tylko trzy** zdarzenia własne przez `runOrderMacroTrigger`. 
 
 Przy `21866` jedyną blokadą przed podwójnym rozchodem jest pole `77969`, bo backoffice nie sprawdza duplikatów. Dlatego nigdy nie wywołujesz webhooka magazynu z pominięciem BL i nie ponawiasz `21866` po błędzie.
 
+## 5. Nowe zamówienie (`addOrder`)
+
+Tylko zamówienia ręczne D2C (telefon, dosyłka, wymiana, ponowna wysyłka) i marketingowe, zawsze według `nowe-zamowienie.md`: typ → dane → kosmetyki z katalogu → sprawdzenie duplikatu → plan → zgoda → jedno wywołanie → kontrola. Procedura z początku tego pliku działa tu inaczej w kroku 1 (nie ma stanu do odczytania, jest sprawdzenie duplikatu) i w kroku 5 (po błędzie najpierw sprawdzasz, czy zamówienie nie powstało). Zamówień B2B nie dodajesz.
+
 ## Czego nie robisz nigdy (także na prośbę)
 
-Faktury, paragony, korekty; paczki i odbiory kurierskie (realne zlecenie i koszt); płatności i oznaczanie zwrotu pieniędzy; nowe zamówienia, kopie, łączenie, dzielenie; pozycje zamówienia; usuwanie czegokolwiek; uruchamianie automatycznych akcji (`run*MacroTrigger`) innych niż trzy z sekcji 4; bezpośrednie wywołania webhooka backoffice; katalog produktów, stany i ceny; dokumenty magazynowe i inwentaryzacje; ustawienia konta.
+Faktury, paragony, korekty; paczki i odbiory kurierskie (realne zlecenie i koszt); płatności i oznaczanie zwrotu pieniędzy; nowe zamówienia inne niż w sekcji 5 (B2B, źródło sklepu i marketplace'ów), kopie, łączenie, dzielenie; pozycje zamówienia; usuwanie czegokolwiek; uruchamianie automatycznych akcji (`run*MacroTrigger`) innych niż trzy z sekcji 4; bezpośrednie wywołania webhooka backoffice; katalog produktów, stany i ceny; dokumenty magazynowe i inwentaryzacje; ustawienia konta.
 
 Poproś wtedy o zrobienie tego w panelu albo przekaż sprawę właścicielowi systemów.

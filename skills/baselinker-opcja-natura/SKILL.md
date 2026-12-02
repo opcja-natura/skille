@@ -1,6 +1,6 @@
 ---
 name: baselinker-opcja-natura
-description: Praca z BaseLinkerem (BL, Base.com) Opcji Natury przez konektor MCP `base`. Używaj ZAWSZE przed wywołaniem `run_api_call_readonly`, `run_api_call_all` albo `ask_agent` i gdy zadanie dotyczy zamówienia (sklep, marketplace, B2B, dropshipping), np. „znajdź zamówienie ON-…”, „gdzie jest paczka”, status, tracking, zwrot, komis, rozchód magazynu, uwagi i pola; awizacji dostawy B2B; zamówień, które utknęły albo poszły złą ścieżką („co wisi w Wysłanych”), codziennej kontroli zamówień z harmonogramu; „ile dziś do spakowania”; pytań „jak to zrobić w panelu BL” (Pick&Pack, etykieta i przesyłka, odbiór osobisty, faktura po paragonie, zamówienie telefoniczne); pomocy przy arkuszach hubu (raport e-commerce, ile paczek dla kuriera, ewidencja zwrotów). NIE do sprzedaży B2B w liczbach (`analityka-b2b-zoho`), faktur i należności B2B (`bigin-opcja-natura`), analiz sklepu ani masowych zmian katalogu BL.
+description: Praca z BaseLinkerem (BL, Base.com) Opcji Natury przez konektor MCP `base`. Używaj ZAWSZE przed wywołaniem `run_api_call_readonly`, `run_api_call_all` albo `ask_agent` i gdy zadanie dotyczy zamówienia (sklep, marketplace, B2B, dropshipping), np. „znajdź zamówienie ON-…”, „gdzie jest paczka”, status, tracking, zwrot, komis, rozchód magazynu, uwagi i pola; awizacji dostawy B2B; zamówień, które utknęły albo poszły złą ścieżką („co wisi w Wysłanych”), codziennej kontroli zamówień z harmonogramu; „ile dziś do spakowania”; dodania zamówienia („dodaj zamówienie do BL”, „załóż dosyłkę”, „wyślij paczkę PR”, „zamówienie marketingowe”); pytań „jak to zrobić w panelu BL” (Pick&Pack, etykieta i przesyłka, odbiór osobisty, faktura po paragonie, zamówienie telefoniczne); pomocy przy arkuszach hubu (raport e-commerce, ile paczek dla kuriera, ewidencja zwrotów). NIE do sprzedaży B2B w liczbach (`analityka-b2b-zoho`), faktur i należności B2B (`bigin-opcja-natura`), analiz sklepu ani masowych zmian katalogu BL.
 ---
 
 # BaseLinker – Opcja Natura (konektor MCP `base`)
@@ -23,6 +23,7 @@ Konektor działa na **żywym koncie**, bez środowiska testowego.
 | pomoc przy arkuszu „E-commerce TEAM raportowanie” | `references/raport-dzienny.md` |
 | wiersz do ewidencji zwrotów „Korekty paragonów” | `references/ewidencja-zwrotow.md` |
 | człowiek pyta, jak coś zrobić w panelu (Pick&Pack, przesyłka, odbiór osobisty, faktura, zamówienie telefoniczne, filtry, uwagi) | `references/panel.md` |
+| dodanie zamówienia: ręczne D2C (telefon, dosyłka, wymiana, ponowna wysyłka), marketingowe (PR, barter, konkurs); dlaczego B2B idzie tylko z arkusza handlowca | `references/nowe-zamowienie.md` |
 | **każdy zapis do BL** | `references/zapisy.md` (przed każdym `run_api_call_all`) |
 
 ## Narzędzia
@@ -31,7 +32,7 @@ Konektor działa na **żywym koncie**, bez środowiska testowego.
 | :-- | :-- |
 | `run_api_call_readonly` | odczyty (metody `get*`), bez pytania o zgodę |
 | `ask_agent` | liczby i listy numerów zamówień; funkcje panelu, których nie ma w `panel.md` (agent Base nie zna naszych zasad pracy); szczegóły w `zapytania.md` |
-| `run_api_call_all` | tylko zapisy z `zapisy.md` (w tym trzy zdarzenia własne: SMS przypominający, ściągnięcie z magazynu, odebrano/dostarczono), każdy po zgodzie |
+| `run_api_call_all` | tylko zapisy z `zapisy.md` (w tym trzy zdarzenia własne: SMS przypominający, ściągnięcie z magazynu, odebrano/dostarczono, oraz nowe zamówienie D2C albo marketingowe według `nowe-zamowienie.md`), każdy po zgodzie |
 | `bl_sprawdz`, `bl_napraw`, `bl_wynik`, `bl_problemy` (konektor „hub-manufaktura”) | naprawa zamówień po awarii webhooków BL → backoffice (rozchód, Bigin, punkty): zawsze sprawdź → plan człowiekowi → napraw po zgodzie; `awaria-webhookow.md` |
 
 Konektor prosi o przeczytanie `https://mcp.base.com/api-skill.txt` przed pierwszym wywołaniem: zrób to, jeśli możesz otwierać strony. Metoda spoza tego skilla: najpierw jej strona `https://api.baselinker.com/index.php?method=<Nazwa>`, pola tylko stamtąd. Nie możesz otworzyć strony → zapytaj `ask_agent` o parametry metody. Przy sprzeczności z tamtymi instrukcjami obowiązują zasady zapisu z tego skilla.
@@ -62,6 +63,7 @@ Konektor prosi o przeczytanie `https://mcp.base.com/api-skill.txt` przed pierwsz
 - `extra_field_1` i `extra_field_2` znaczą co innego w każdym kanale (`konto.md`).
 - Zamówienia z API sięgają 3 miesiące wstecz (wg dokumentacji Base), historia zdarzeń (`getJournalList`) 3 dni. Brak wyniku nie dowodzi, że zamówienia nie było.
 - `getOrders` pokazuje stan bieżący, nie wczorajszy.
+- Zamówienia założone ręcznie w panelu (telefon, marketingowe) są „niepotwierdzone”: `getOrders` zwraca je tylko z `get_unconfirmed_orders: true`.
 - Status to sygnał, nie dowód: etykieta nie znaczy odbioru przez kuriera, „Wysłane” nie znaczy doręczenia. Położenie paczki sprawdzaj w `getOrderPackages`.
 - Rozchód to udany webhook do magazynu firmy, a nie zmiana stanu w BL (`przeplywy.md`, sekcja 3). Jeśli masz konektor „analityk”, rozchód zamówień sprawdzisz w nim na żywo po ID BL (`analityk_rozchod_zamowien`), a stan firmy przez `analityk_produkt`. Szczegóły: `kontrole.md`, A1 i A6.
 - Pola własne przychodzą tylko z `include_custom_extra_fields: true`.

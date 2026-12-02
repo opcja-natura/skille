@@ -102,7 +102,7 @@ ID `1jUSESWqYJapu5BrrKMdRk5CMR2cEOXChYKBmtOIsR3A`
 | Q | `status_magazyn_wg` | niedostępny / dostepny_czesciowo / oczekuje / w_toku / zakończono |
 | R | `magazyn_wg_dodana_ilość` | sztuki przyjęte na magazyn |
 | S | `data_zakonczenia_produkcji` | |
-| U | `data_produkcji_start` | najwcześniejsza data z harmonogramu |
+| U | `data_produkcji_start` | data startu z najnowszego wpisu harmonogramu (przesunięcie terminu = nowy wpis) |
 | V | `rzeczywista_wyprod_ilosc` | ilość ostateczna po zamknięciu |
 
 Zlecenia sprzed nowego ERP (2024–2025) mają ID w formacie `20241123-118f` i część pól pustych.
