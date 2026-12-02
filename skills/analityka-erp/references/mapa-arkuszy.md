@@ -28,7 +28,7 @@ ID `1ec0g25QXtqUHv4kM3XMPBwGhqAB9MQX32OjuynjHn_I`
 | C | `ean` | EAN |
 | D | `name` | nazwa |
 | E | magazyn centralny stan | sztuki na magazynie `C` w backoffice (kopia, ~2×/dzień) |
-| G | stan po produkcji zaplanowanych | E + zarezerwowana ilość wszystkich niezakończonych zleceń |
+| G | stan po produkcji zaplanowanych | E + (zarezerwowana ilość − przyjęte na WG) z otwartych zleceń |
 | H | planowana data ukończenia zaplanowanej produkcji | **faktycznie data startu** najbliższego otwartego zlecenia; `niezaplanowo` = brak zlecenia |
 | J | poprzednia produkcja – ilość | ostatnia partia (sztuki) |
 | K | poprzednia produkcja data | data ostatniej partii |
@@ -39,9 +39,9 @@ ID `1ec0g25QXtqUHv4kM3XMPBwGhqAB9MQX32OjuynjHn_I`
 
 Kolumny F, I, L, O, W, AF są puste (separatory). Kwartały: Q1 = sty–mar, Q2 = kwi–cze, Q3 = lip–wrz, Q4 = paź–gru.
 
-### `produkty_rezerwacje_new` – zlecenia niezakończone
+### `produkty_rezerwacje_new` – otwarte zlecenia
 
-Kopia `BD_productionOrder` z filtrem `status_produkcji ≠ zakończono`, posortowana po dacie rezerwacji. Kolumny jak w `BD_productionOrder` (niżej). Najważniejsze: B nazwa, C zarezerwowana ilość (szt), F `secret_id`, K wyprodukowane sztuki, M–Q statusy, R przyjęte na magazyn, U `data_produkcji_start`.
+Kopia `BD_productionOrder` z filtrem `status_magazyn_wg ≠ zakończono` (zlecenie jest otwarte, dopóki towar nie jest w całości na WG), posortowana po dacie rezerwacji. Kolumny jak w `BD_productionOrder` (niżej). Najważniejsze: B nazwa, C zarezerwowana ilość (szt), F `secret_id`, K wyprodukowane sztuki, M–Q statusy, R przyjęte na magazyn, U `data_produkcji_start`.
 
 ### `produkty_wyprodukowanePartie_2026` (i `_2025`) – partie
 
@@ -119,7 +119,7 @@ Tylko kosmetyki ze stanem < A1 × średnia miesięczna sprzedaż 2026 (A1 = 3 na
 |---|---|---|
 | A, B, C | id, produkt, obecny stan magazyn | |
 | D | w planowaniu | ✅ gdy jest otwarte zlecenie |
-| E | status produkcji | **zawodne** (pierwsze zlecenie w historii; patrz pułapka 7 w SKILL.md) |
+| E | status produkcji | puste = brak zlecenia albo zlecenie w rezerwacji; „🟡 w_toku” / „🟡 oczekuje_zakonczenia” = produkcja ruszyła (patrz pułapka 7 w SKILL.md) |
 | F | AVG MONTH SELL 2026 * mnożnik | próg minimum |
 | G | różnica | C − F |
 | H | za ile dni koniec zapasów | C ÷ O × 30 |
@@ -132,7 +132,7 @@ Tylko kosmetyki ze stanem < A1 × średnia miesięczna sprzedaż 2026 (A1 = 3 na
 | P | optimal qty to plan | O × 3, w górę do 50 |
 | Q–S | max partia, max wydajność, ilość pożądana | parametry produkcyjne |
 | U | sort_priority | 1–4 pilne, 7 OK, 8 niepilne, 9 ignoruj |
-| V | decyzja | 🔴/🟠/🟡 USTAL DATĘ, 🔴 DATA ZA PÓŹNO, 🟢 OK, ⚪ ignoruj - w toku |
+| V | decyzja | 🔴/🟠/🟡 USTAL DATĘ, ⚪ brak daty, niepilne, 🔴 DATA ZA PÓŹNO, 🟢 OK, ⚪ ignoruj - w toku |
 | W | zakres produkcji | „min … / opt …” |
 | X | powód | uzasadnienie decyzji |
 | Z | ilość zaplanowana | J − C |
