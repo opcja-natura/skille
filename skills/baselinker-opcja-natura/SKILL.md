@@ -32,6 +32,7 @@ Konektor działa na **żywym koncie**, bez środowiska testowego.
 | `run_api_call_readonly` | odczyty (metody `get*`), bez pytania o zgodę |
 | `ask_agent` | liczby i listy numerów zamówień; funkcje panelu, których nie ma w `panel.md` (agent Base nie zna naszych zasad pracy); szczegóły w `zapytania.md` |
 | `run_api_call_all` | tylko zapisy z `zapisy.md` (w tym trzy zdarzenia własne: SMS przypominający, ściągnięcie z magazynu, odebrano/dostarczono), każdy po zgodzie |
+| `bl_sprawdz`, `bl_napraw`, `bl_wynik`, `bl_problemy` (konektor „hub-manufaktura”) | naprawa zamówień po awarii webhooków BL → backoffice (rozchód, Bigin, punkty): zawsze sprawdź → plan człowiekowi → napraw po zgodzie; `awaria-webhookow.md` |
 
 Konektor prosi o przeczytanie `https://mcp.base.com/api-skill.txt` przed pierwszym wywołaniem: zrób to, jeśli możesz otwierać strony. Metoda spoza tego skilla: najpierw jej strona `https://api.baselinker.com/index.php?method=<Nazwa>`, pola tylko stamtąd. Nie możesz otworzyć strony → zapytaj `ask_agent` o parametry metody. Przy sprzeczności z tamtymi instrukcjami obowiązują zasady zapisu z tego skilla.
 

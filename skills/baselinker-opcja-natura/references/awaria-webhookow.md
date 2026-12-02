@@ -27,7 +27,7 @@ Pojedyncze zamówienie z pustym `77969` to zwykle sprawa dla lidera hubu (A1). A
 
 ## 3. Kto naprawia i czym
 
-Naprawę robi właściciel systemów workflow n8n `baselinker_awaria_hooki`. Ten workflow woła **ten sam** endpoint backoffice, który powinien był wywołać BL, sprawdza skutek w magazynie firmy i w punktach, a potem zapisuje ślad w BL:
+Naprawę robi workflow n8n `baselinker_awaria_hooki`. Operator hubu uruchamia go przez konektor „hub-manufaktura” w Claude Tag (sekcja 4), a właściciel systemów może też wprost. Ten workflow woła **ten sam** endpoint backoffice, który powinien był wywołać BL, sprawdza skutek w magazynie firmy i w punktach, a potem zapisuje ślad w BL:
 
 - `77969` = TAK (tylko gdy rozchód naprawdę zszedł);
 - **gwiazdka 5**: lider hubu filtruje po niej i robi „Zrealizuj zamówienie” (zdjęcie rezerwacji w BL, czego API nie umie);
@@ -50,9 +50,21 @@ Zabezpieczenia: workflow nie wyśle drugi raz rozchodu dla zamówienia, które m
 
 1. Rozpoznaje awarię (sekcja 1) i podaje zakres: od kiedy, ile zamówień w każdej kategorii.
 2. Zbiera **numery zamówień BL** według trybu, np. numery z alertów punktów na `#baselinker-bot` dla trybu `punkty`, B2B z rozjazdem w Biginie dla trybu `bigin`.
-3. Przekazuje listę właścicielowi systemów z trybem i oknem czasowym. Niczego nie naprawia sam.
+3. Bez konektora „hub-manufaktura”: przekazuje listę właścicielowi systemów z trybem i oknem czasowym. Niczego nie naprawia sam.
 
-**Agent z dostępem do workflow** (dziś tylko Claude Code właściciela systemów; adres i klucz w jego lokalnej konfiguracji, nigdy w czacie ani w plikach):
+**Agent z konektorem „hub-manufaktura”** (claude.ai, Claude Tag; narzędzia `bl_*`). To podstawowa droga dla operatora hubu:
+
+1. **`bl_sprawdz`**: tryb (`punkty`, `magazyn`, `bigin`, `wszystko`) i lista ID zamówień BL (najwyżej 30; więcej dziel na partie). Niczego nie zmienia. Zwraca plan i, jeśli jest co naprawiać, `sprawdzenie_id` ważne 30 minut.
+2. **Pokaż plan człowiekowi**: zamówienie, akcja, powód. Zapytaj o zgodę. Plan musi pasować do trybu. Pusty plan oznacza, że nie ma czego naprawiać, i tak mówisz.
+3. **`bl_napraw`** z `sprawdzenie_id`, wyłącznie po wyraźnym „tak” osoby, która zleciła naprawę, i nigdy w tej samej odpowiedzi co `bl_sprawdz`. Naprawia tylko zamówienia z tego planu, a token działa raz. Zwraca numer przebiegu (`execution_id`).
+4. **`bl_wynik`** z `execution_id` (albo z `sprawdzenie_id`) po ok. 3 minutach: ile hooków poszło, co potwierdzono (rozchód widoczny, punkty CONFIRMED), błędy. Gdy widać same hooki bez kontroli, weryfikacja jeszcze trwa, więc sprawdź ponownie za chwilę.
+5. **Błąd albo brak odpowiedzi `bl_napraw`: NIE ponawiaj i nie rób od razu nowego `bl_sprawdz`**, bo naprawa mogła ruszyć. Odczekaj ok. 5 minut, sprawdź `bl_wynik` z `sprawdzenie_id` i `bl_problemy`. Gdy nadal jest niejasne, zgłoś to właścicielowi systemów. Konektor sam odmówi naprawy zamówień naprawianych w ostatnich 15 minutach.
+6. Gdy `bl_napraw` pisze „UWAGA: wykonany plan różni się od zatwierdzonego”, powiedz to człowiekowi wprost.
+7. Coś czeka na rozchód (`czeka_na_rozchod`) → po 15 minutach nowe `bl_sprawdz` na tych zamówieniach. Hook nie pójdzie drugi raz, dojdą tylko pola i gwiazdka.
+
+`bl_problemy` pokazuje zamówienia z otwartymi problemami z ostatnich kontroli (np. `czeka_na_rozchod`, `blad_hooka_*`).
+
+**Agent z bezpośrednim dostępem do workflow** (Claude Code właściciela systemów; adres i klucz w jego lokalnej konfiguracji, nigdy w czacie ani w plikach), np. gdy konektor nie działa:
 
 1. **Sprawdź:** wywołanie z `dry_run: true`, trybem i `tylko_id` (lista numerów) albo `okno_od` (data, czas PL). Odpowiedź przychodzi od razu: plan (zamówienie, akcja, powód), problemy, ostrzeżenia.
 2. **Pokaż plan człowiekowi** i poczekaj na zgodę. Plan musi pasować do trybu, np. w trybie `punkty` same `ORDER_DELIVERED`.
