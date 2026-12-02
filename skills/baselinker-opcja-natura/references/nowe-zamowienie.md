@@ -19,12 +19,14 @@ Najpierw ustal typ. Od typu zależy źródło, status startowy, ceny i to, kto m
 
 | Typ | Kiedy | Kto prosi | Źródło (`custom_source_id`) | Status startowy |
 | :-- | :-- | :-- | :-- | :-- |
-| D2C ręczne | klientka zamawia przez telefon albo na miejscu | team e-com | pomiń pole (BL nada „osobiście/telefon”) | `10454` wysyłka, `9890` odbiór osobisty, `313961` on hold, gdy na coś czekamy |
-| D2C za 0 zł | dosyłka do zamówienia, wymiana zniszczonego kosmetyku, ponowna wysyłka opłaconego zamówienia | team e-com | pomiń pole | `10454` albo `9890` |
+| D2C ręczne | klientka zamawia przez telefon albo na miejscu | team e-com | pomiń pole (BL nada „osobiście/telefon”) | `360101` (wysyłka i odbiór osobisty); `313961` on hold, gdy na coś czekamy |
+| D2C za 0 zł | dosyłka do zamówienia, wymiana zniszczonego kosmetyku, ponowna wysyłka opłaconego zamówienia | team e-com | pomiń pole | `360101` |
 | marketingowe | paczka PR, barter, influencer, konkurs, loteria | marketing, właściciel systemów | `40194` | `341571` |
 | B2B | zamówienie klienta hurtowego, komis, rozliczenie komisu | handlowiec | `39943` | **nie dodajesz przez API** (sekcja 6) |
 
 **On hold zawsze z powodem.** Zamówienie dodane do `313961` musi mieć w uwagach, na co czekamy (np. „czeka na przelew”, „czeka na adres”, „wysyłka po 10.12”). Bez tego nikt w hubie nie wie, kiedy je ruszyć. Nie znasz powodu → zapytaj przed dodaniem.
+
+Kolejek sklepu (`10454`, `9890`) nie używasz: są dla zamówień, które przyszły ze sklepu. Odbiór osobisty rozpoznaje się po sposobie wysyłki `Odbiór osobisty`, nie po statusie.
 
 Źródła sklepu (`39697`) ani marketplace'ów nie używasz nigdy: zamówienie z takim źródłem wygląda jak zakup w sklepie, wysyła klientce maile i trafia do statystyk sprzedaży.
 
@@ -82,7 +84,7 @@ Kwota 0 zł sama blokuje paragon, ale `77056` ustawiasz mimo to, żeby było to 
 
 ```json
 {"method": "addOrder", "parameters": {
-  "order_status_id": 10454, "date_add": 1796200000, "currency": "PLN",
+  "order_status_id": 360101, "date_add": 1796200000, "currency": "PLN",
   "user_login": "Anna Przykładowa", "phone": "+48600000000", "email": "anna@example.com",
   "delivery_method": "InPost Paczkomat 24/7", "delivery_price": 0,
   "delivery_point_id": "WAW000X", "delivery_point_name": "paczkomat",

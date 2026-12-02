@@ -102,13 +102,14 @@ Kody nie są uporządkowane. „Kurier zabrał paczkę” = w historii jest jaki
 
 **Ile dziś do spakowania.** Jedno pytanie do `ask_agent`, bez sprawdzania numerów przez `getOrders`:
 
-> „Ile zamówień potwierdzonych od <data sprzed 7 dni> jest TERAZ w statusie 10454, ile w 342066, ile w 341571, ile w 9886? Same liczby osobno dla każdego statusu.”
+> „Ile zamówień potwierdzonych od <data sprzed 7 dni> jest TERAZ w statusie 10454, ile w 342066, ile w 9886? Osobno: ile zamówień (potwierdzonych i niepotwierdzonych) jest TERAZ w statusie 341571 i ile w 360101? Same liczby osobno dla każdego statusu.”
 
 | Status | Kolejka |
 | :-- | :-- |
 | `10454` | sklep www, wysyłka |
 | `342066` | Allegro |
-| `341571` | wysyłki marketingowe |
+| `341571` | wysyłki marketingowe (zakładane ręcznie, więc także niepotwierdzone) |
+| `360101` | zamówienia ręczne D2C: telefon, dosyłka, wymiana (także niepotwierdzone) |
 | `9886` | B2B (wysyłka i odbiór) |
 
 Odpowiedź: liczba dla każdego statusu i suma, plus zakres („zamówienia potwierdzone od dd.mm”). Wynik od 90 w statusie (w praktyce sklep `10454` w szczycie) → zapytaj o ten status osobno dla każdego dnia okna, który może mieć zamówienia (zwykle wczoraj i dziś; starsze dni jednym pytaniem), i zsumuj. Pytaj o konkretne dni („potwierdzonych <dd.mm.rrrr>, cały dzień”), nie „od … do teraz”: na takie agent Base potrafi odpowiedzieć „nie mogę ustalić”. Liczba w kolejce sklepu spada w trakcie dnia, bo hub pakuje: podaj godzinę stanu. Pozostałe kolejki (odbiór osobisty `9890`, Amazon, TEMU, TikTok, dropshipping) tylko na prośbę. To liczba zamówień, nie paczek (jedno zamówienie B2B bywa kilkoma kartonami albo paletą).

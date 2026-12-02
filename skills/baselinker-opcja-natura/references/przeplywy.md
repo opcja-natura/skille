@@ -15,7 +15,8 @@ ID statusów i źródeł: `konto.md`.
 | :-- | :-- | :-- | :-- |
 | sklep www | sklep, po opłaceniu (pobranie: od razu) | `10454` do wysyłki, `9890` odbiór osobisty | numer `ON-…` w `user_login`, UUID w `77620`, newsletter i kupon w polach dodatkowych, bony i pakowanie na prezent w uwagach; płatność `p24` albo `COD` |
 | B2B | handlowiec wysyła z arkusza zamówień B2B (pozycje z formularza klienta albo z maila przez automat) | `9886` B2B, `313961` on hold, `294244` rozliczenie komisu | numer `ON-B2B__…`, klient `77836`, typ `77837`, termin płatności `78687`, uwagi handlowca |
-| marketingowe | ręcznie | `341571` | powód wysyłki za 0 zł `77977` |
+| marketingowe | ręcznie w panelu albo agent (`nowe-zamowienie.md`) | `341571` | powód wysyłki za 0 zł `77977` |
+| ręczne D2C (telefon, klientka na miejscu, dosyłka, wymiana, ponowna wysyłka) | team e-com w panelu albo agent (`nowe-zamowienie.md`) | `360101` | źródło „osobiście/telefon”; przy 0 zł powód `77977` i `77056` |
 | Allegro, Amazon, TikTok Shop, Temu, Kaufland, Ceneo | integracje BL | kolejka kanału (`konto.md`); Kaufland i Ceneo nie mają osobnej kolejki, status sprawdź w `getOrders`; Allegro nieopłacone `355182` | `external_order_id`; Amazon FBA: status `338916`, magazyn firmy go pomija |
 | InPost Fresh | integracja | `350558` | |
 | dropshipping | Base Connect | `343182`, `348497` | |

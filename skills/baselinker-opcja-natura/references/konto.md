@@ -20,6 +20,7 @@ Grupy są umowne (tak ułożone w panelu): kolejka wejściowa → w trakcie → 
 | `9890` | OpcjaNatura.pl - odbiór | sklep www, odbiór osobisty |
 | `9886` | B2B - wysyłka, odbiór | zamówienia B2B z arkusza handlowca (status główny konta) |
 | `341571` | marketingowe - wysyłka, odbiór | wysyłki marketingowe (źródło „marketingowe”) |
+| `360101` | ręczne - wysyłka, odbiór | zamówienia D2C zakładane poza sklepem: telefon, klientka na miejscu, dosyłka, wymiana, ponowna wysyłka |
 | `342066` | Allegro - do wysłania |  |
 | `329445` | Amazon - do wysyłki |  |
 | `356786` | TikTok Shop |  |

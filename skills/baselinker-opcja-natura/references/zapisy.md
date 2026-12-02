@@ -47,7 +47,7 @@ Zmiana statusu uruchamia automaty BL (rozchód, dokumenty, wiadomości do klient
 
 | Z | Na | Warunek |
 | :-- | :-- | :-- |
-| `10454`, `9890`, `341571`, `342066`, `329445`, `356786`, `348458`, `350558`, `343182`, `348497` | `313961` on hold | osoba podała powód; dopisz go w uwagach (zapis 1) |
+| `10454`, `9890`, `341571`, `360101`, `342066`, `329445`, `356786`, `348458`, `350558`, `343182`, `348497` | `313961` on hold | osoba podała powód; dopisz go w uwagach (zapis 1) |
 | `313961` on hold | ta sama kolejka, z której zamówienie przyszło (lista wyżej) | `77969` puste (rozchodu nie było) |
 
 **Zamówień B2B (źródło `39943`) nie przestawiasz wcale:** każda zmiana statusu B2B przestawia zamówienie w Biginie, a przejście `9886` ↔ `313961` po założeniu rekordu kończy się błędem synchronizacji i rozjazdem BL z Biginem (`przeplywy.md`, sekcja 2a). Statusy B2B zmienia handlowiec albo lider hubu w panelu.

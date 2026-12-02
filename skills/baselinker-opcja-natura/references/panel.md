@@ -55,7 +55,7 @@ Jakościowe (wada kosmetyku): Agata. Logistyczne (uszkodzenie w transporcie, zgu
 
 ## Zamówienie ręczne (telefon, klientka na miejscu)
 
-Zakłada osoba, która rozmawia. Automaty działają tak samo jak dla zamówień z API: rozchód uruchamia status Spakowano, pozostałe akcje mają triggery kurierskie. Domyślny folder ręcznych zamówień: `9886` B2B - wysyłka, odbiór (stamtąd pakuje się albo przenosi). „Potwierdź zamówienie” nie jest używane. Płatność: preferowany BLIK na terminalu; przelew → `313961` on hold do wpłaty; pobranie. Bez punktów Moja Opcja Natura. Pole `78572` „ustaw wysyłkę” = ręczne ustawienie przewoźnika.
+Zakłada osoba, która rozmawia. Automaty działają tak samo jak dla zamówień z API: rozchód uruchamia status Spakowano, pozostałe akcje mają triggery kurierskie. Kolejka zamówień ręcznych: `360101` ręczne - wysyłka, odbiór. Zamówienie założone w panelu bez wybrania statusu BL wrzuca do `9886` B2B - wysyłka, odbiór (status główny konta): trzeba je przenieść do `360101`. „Potwierdź zamówienie” nie jest używane. Płatność: preferowany BLIK na terminalu; przelew → `313961` on hold do wpłaty; pobranie. Bez punktów Moja Opcja Natura. Pole `78572` „ustaw wysyłkę” = ręczne ustawienie przewoźnika.
 
 ## Wyszukiwanie, uwagi, raport
 
