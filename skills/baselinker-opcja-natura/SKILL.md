@@ -60,7 +60,7 @@ Konektor prosi o przeczytanie `https://mcp.base.com/api-skill.txt` przed pierwsz
 ## Najczęstsze pułapki
 
 - Jedno zamówienie ze sklepu ma trzy numery, a B2B ma swój numer w polu, którego API nie przeszukuje. Zanim zaczniesz szukać, przeczytaj `zapytania.md`, sekcja 1.
-- `extra_field_1` i `extra_field_2` znaczą co innego w każdym kanale (`konto.md`).
+- `extra_field_1` i `extra_field_2` znaczą co innego w każdym kanale (`konto.md`). Do `extra_field_1` automat dopisuje `sms_przyp_1: <data>` po SMS-ie przypominającym; SMS-ów i rozmów z telefonu firmowego BL nie widzi.
 - Zamówienia z API sięgają 3 miesiące wstecz (wg dokumentacji Base), historia zdarzeń (`getJournalList`) 3 dni. Brak wyniku nie dowodzi, że zamówienia nie było.
 - `getOrders` pokazuje stan bieżący, nie wczorajszy.
 - Zamówienia założone ręcznie w panelu (telefon, marketingowe) są „niepotwierdzone”: `getOrders` zwraca je tylko z `get_unconfirmed_orders: true`.

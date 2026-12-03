@@ -100,7 +100,7 @@ Pola standardowe (zawsze w odpowiedzi `getOrders`):
 
 | Pole API | W panelu | U nas |
 | :-- | :-- | :-- |
-| `extra_field_1` | Pole dodatkowe 1 | sklep: „Store, newsletter: true/false, orders: N”; B2B: typ transakcji po ludzku („Drogeria sprzedaż”, „Wysyłka w komis”, „Rozliczenie Komisu”) |
+| `extra_field_1` | Pole dodatkowe 1 | sklep: „Store, newsletter: true/false, orders: N”; B2B: typ transakcji po ludzku („Drogeria sprzedaż”, „Wysyłka w komis”, „Rozliczenie Komisu”). Na końcu może być dopisane `sms_przyp_1: <data>` (automat po zdarzeniu `51019`, `automaty.md`); szukaj tego fragmentu w tekście, nie porównuj całego pola |
 | `extra_field_2` | Pole dodatkowe 2 | sklep: kod kuponu albo „Brak kuponow”; B2B: numer `ON-B2B__1234`, czasem z dopiskiem na fakturę; Amazon FBA: zawiera „AFN fulfillment” |
 | `admin_comments` | uwagi sprzedawcy | sklep: bony, pakowanie na prezent; B2B: uwagi handlowca (`LUK`, `KAR`); dalej dopiski zespołu ze skrótem, bez daty; **maks. 200 znaków** |
 | `user_comments` | uwagi kupującego | to, co napisała klientka |

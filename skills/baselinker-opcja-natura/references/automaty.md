@@ -30,7 +30,7 @@ Co z tego wynika:
 | :-- | :-- | :-- | :-- |
 | `332` | Odebrano/dostarczono | tak | zamknięcie zamówienia bez skanu kuriera (sekcja 2) |
 | `21866` | Ściągnij z magazynu | tak | rozchód (sekcja 2) |
-| `51019` | wyślij sms przypominający 1 | tak | SMS do klientki (sekcja 2) |
+| `51019` | wyślij sms przypominający 1 | tak | SMS do klientki + dopisek `sms_przyp_1: <data>` w Polu dodatkowym 1 (sekcja 2) |
 | `30691` | Przyjęto paczkę zwrotu | tak | zwroty |
 | `45540` | Przywróć stany produktów | tak | → `38110` |
 | `49109` | Zgłoszenie zwrotu paragonu | tak | |
@@ -65,6 +65,8 @@ Nie da się tego cofnąć: punkty i mail wychodzą od razu.
 
 **`51019` wyślij sms przypominający 1**
 - **Brak warunków w BL**: SMS „paczka czeka przypomnienie 1” („Dzień dobry tu Opcja Natura. Piszemy z przypomnieniem o czekającej paczce…”) wychodzi dla każdego zamówienia, na którym się go uruchomi. SMS jest płatny i nie da się go cofnąć.
+- Po wysłaniu automat **dopisuje** do Pola dodatkowego 1 (`extra_field_1`) tekst `sms_przyp_1: <data wysłania>`; to, co było w polu, zostaje. Ślad powstaje też wtedy, gdy zdarzenie uruchomi człowiek w panelu, więc to jedyne pewne źródło „czy przypomnienie już szło”. Zamówienia sprzed wdrożenia (grudzień 2026) go nie mają: tam zostają dopiski zespołu w uwagach („przypomnienie sms 30,11”).
+- BL nie widzi SMS-ów ani rozmów z telefonu firmowego: o nie zawsze pytasz osobę.
 - Warunki pilnuje agent (`zapisy.md`, sekcja 4). Najlepiej działa przy paczce czekającej w punkcie; przy kurierze można, ale lepiej zadzwonić.
 - Automatyczny SMS „SMS InPost/Orlen – paczka czeka w punkcie” idzie sam przy statusie kuriera „Oczekuje w punkcie” (sklep, paczkomat/Orlen); `51019` to ręczne przypomnienie po nim.
 
