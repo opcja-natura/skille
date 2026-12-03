@@ -138,8 +138,6 @@ Tylko kosmetyki ze stanem < A1 × średnia miesięczna sprzedaż 2026 (A1 = 3 na
 | Z | ilość zaplanowana | J − C |
 | AA | komentarz ilości | czy po planie zapas ≥ progu |
 
-Wyszukiwania po nazwie w kolumnach J, L, Q sięgają tylko wierszy 2–33.
-
 ### `produkcja_operacyjka`
 
 Widok z helpera: decyzja, produkt, dni zapasu, zapas kończy się, stan, data produkcji, min/opt, ilość zaplanowana, stan po planie, ocena ilości, powód. Sortowanie po dniach zapasu.
