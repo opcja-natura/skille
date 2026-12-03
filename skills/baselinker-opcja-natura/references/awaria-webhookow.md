@@ -56,7 +56,7 @@ Zabezpieczenia: workflow nie wyśle drugi raz rozchodu dla zamówienia, które m
 
 1. **`bl_sprawdz`**: tryb (`punkty`, `magazyn`, `bigin`, `wszystko`) i lista ID zamówień BL (najwyżej 30; więcej dziel na partie). Niczego nie zmienia. Zwraca plan i, jeśli jest co naprawiać, `sprawdzenie_id` ważne 30 minut.
 2. **Pokaż plan człowiekowi**: zamówienie, akcja, powód. Zapytaj o zgodę. Plan musi pasować do trybu. Pusty plan oznacza, że nie ma czego naprawiać, i tak mówisz.
-3. **`bl_napraw`** z `sprawdzenie_id`, wyłącznie po wyraźnym „tak” osoby, która zleciła naprawę, i nigdy w tej samej odpowiedzi co `bl_sprawdz`. Naprawia tylko zamówienia z tego planu, a token działa raz. Zwraca numer przebiegu (`execution_id`).
+3. **`bl_napraw`** z `sprawdzenie_id` i `zlecajacy` (imię i nazwa na Slacku osoby, która napisała „tak”), wyłącznie po wyraźnym „tak” osoby, która zleciła naprawę, i nigdy w tej samej odpowiedzi co `bl_sprawdz`. Naprawia tylko zamówienia z tego planu, a token działa raz. Zwraca numer przebiegu (`execution_id`).
 4. **`bl_wynik`** z `execution_id` (albo z `sprawdzenie_id`) po ok. 3 minutach: ile hooków poszło, co potwierdzono (rozchód widoczny, punkty CONFIRMED), błędy. Gdy widać same hooki bez kontroli, weryfikacja jeszcze trwa, więc sprawdź ponownie za chwilę.
 5. **Błąd albo brak odpowiedzi `bl_napraw`: NIE ponawiaj i nie rób od razu nowego `bl_sprawdz`**, bo naprawa mogła ruszyć. Odczekaj ok. 5 minut, sprawdź `bl_wynik` z `sprawdzenie_id` i `bl_problemy`. Gdy nadal jest niejasne, zgłoś to właścicielowi systemów. Konektor sam odmówi naprawy zamówień naprawianych w ostatnich 15 minutach.
 6. Gdy `bl_napraw` pisze „UWAGA: wykonany plan różni się od zatwierdzonego”, powiedz to człowiekowi wprost.
